@@ -1,6 +1,10 @@
 # Cloudflare Pages Redirects
 # Format: [source] [destination] [status]
 
+# CV
+/cv /CV_Simon_Havlik.pdf 302
+/cv/ /CV_Simon_Havlik.pdf 302
+
 # Personal-name URLs (people search "šimon havlík" / "simon havlik prague")
 /simon-havlik / 301
 /simon-havlik-prague / 301
