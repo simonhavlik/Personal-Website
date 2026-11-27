@@ -100,7 +100,7 @@ const About = () => {
             Get to know me
           </span>
           <h2 id="about-heading" ref={titleRef} className="text-4xl md:text-5xl font-bold text-gray-900">
-            About Me — Who Is Šimon Havlík?
+            About Šimon Havlík
           </h2>
         </div>
 
@@ -109,18 +109,18 @@ const About = () => {
           {/* Left Column - Text */}
           <div ref={leftRef}>
             <h3 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 leading-tight">
-              Economics student passionate about <span className="text-blue-600">market research</span> and <span className="text-blue-600">data-driven investment analysis</span>
+              Financial analyst and economics student focused on <span className="text-blue-600">valuation</span> and <span className="text-blue-600">equity research</span>
             </h3>
 
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
-                My journey into economics began with a national thesis competition win, which opened doors to VŠE Prague — one of Central Europe's premier business schools. This achievement fueled my passion for understanding complex economic systems.
+                I study economics at VŠE Prague, where I'm in the top 10% of my class. I was admitted through a placement in the national competition for the best high school thesis in economics.
               </p>
               <p>
-                As an active analyst at Klub Investorů, I combine fundamental valuation techniques with quantitative methods to identify investment opportunities. My focus on Asian markets stems from a deep fascination with the region's rapid economic transformation.
+                At Klub Investorů I work as a financial analyst. I've written more than ten equity research reports using DCF, sum-of-the-parts and comparable company analysis, and I'm the valuation lead for our team in the CFA Institute Research Challenge. I also built the club's portfolio platform and my own portfolio optimizer.
               </p>
               <p>
-                Currently advancing my Mandarin skills (HSK3 → HSK4) to better understand Chinese business culture and access primary market research, with study-abroad experience at Xi'an Jiaotong-Liverpool University and Donghua University in China.
+                Many of my analyses cover Chinese companies, among them Bilibili, Chagee and Tencent. I spent a semester at Xi'an Jiaotong-Liverpool University in Suzhou and two summers learning Mandarin in Beijing and Shanghai, and I hold HSK 3.
               </p>
             </div>
 
