@@ -27,7 +27,7 @@ The site is a working portfolio rather than a landing page: published equity res
 - **three.js** via `@react-three/fiber` for the desktop wallpaper, isolated in its own deferred chunk
 - **Recharts** for the China charts
 - Server-rendered shell (Vite SSR entry) so first paint is static HTML, hydrated on the client
-- **Cloudflare Pages** serves the build; a Pages Function handles the SEO routes
+- **Cloudflare Pages** serves the build
 
 ## Performance and SEO
 
@@ -47,7 +47,7 @@ npm run preview    # serve the production build
 
 ## Deployment
 
-Pushes to `main` build and deploy automatically on Cloudflare Pages. The build output is `dist/`; `wrangler.jsonc` points the asset directory there and `functions/seo-routes.js` renders the crawler-facing pages.
+Pushes to `main` build and deploy automatically on Cloudflare Pages. The build output is `dist/`; `wrangler.jsonc` points the asset directory there and `public/_redirects` holds the short links.
 
 ## Repository layout
 

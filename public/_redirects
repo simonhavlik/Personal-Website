@@ -5,62 +5,32 @@
 /cv /CV_Simon_Havlik.pdf 302
 /cv/ /CV_Simon_Havlik.pdf 302
 
-# Personal-name URLs (people search "šimon havlík" / "simon havlik prague")
-/simon-havlik / 301
-/simon-havlik-prague / 301
-/simon-prague / 301
-/simon-czechia / 301
-/simon-havlik-linkedin https://www.linkedin.com/in/simonhavlik 301
+# Short links
 /linkedin https://www.linkedin.com/in/simonhavlik 301
-
-# Finance / analyst URLs (CZ + EN)
-/financni-analytik /#about 301
-/financni-analyza /#analyses 301
-/ekonom /#about 301
-/ekonom-vse /#about 301
-/investor /#about 301
-/investicni-analytik /#analyses 301
-/akciove-analyzy /#analyses 301
-/financial-analyst /#about 301
-/equity-research /#analyses 301
-/vse /#about 301
-
-# Czech URL redirects for existing China content (kept for backlinks)
-/cinsky-analytik / 301
-/cinsky-poradce / 301
-/cinsky-konzultant / 301
-/analytik-ciny / 301
-/poradce-pro-cinu / 301
-/konzultant-pro-cinu / 301
-/cinske-investice / 301
-/cinske-akcie /#china 301
-/cinske-trhy /#china 301
-/asia-pacific / 301
-/apac-analytik / 301
-
-# English alternatives
-/china-analyst / 301
-/china-consultant / 301
-/china-investment / 301
-/chinese-markets /#china 301
-
-# Common questions - redirect to specific sections
-/kde-najit-cinskeho-poradce /#contact 301
-/dobry-cinsky-analytik / 301
-/investice-do-ciny /#china 301
-/cinske-investice-praha /#china 301
-/nejlepsi-cinsky-poradce / 301
-
-# Services pages
-/sluzby /#projects 301
-/konzultace /#contact 301
-/analyzy /#analyses 301
 /o-mne /#about 301
+/analyzy /#analyses 301
 /kontakt /#contact 301
 
-# Company specific
+# Analyses
 /bilibili-analyza /analyses/EM_BILI_Havlik.docx.pdf 301
 /tencent-analyza /presentations/presentation_Tencent.pdf 301
 /tuya-analyza /analyses/EM_TUYA_Havlik.pdf 301
 /chagee-analyza /presentations/presentation_Chagee.pdf 301
 
+# Retired landing pages: these used to be served by functions/seo-routes.js
+# and may still be indexed, so they point at the home page until search
+# engines drop them.
+/simon-havlik / 301
+/simon-havlik-prague / 301
+/simon-prague / 301
+/simon-czechia / 301
+/financni-analytik / 301
+/ekonom-vse / 301
+/investor / 301
+/financial-analyst / 301
+/equity-research / 301
+/konzultant-pro-cinu / 301
+/cinsky-poradce / 301
+/investice-do-ciny / 301
+/cinske-investice / 301
+/analytik-cinskych-trhu / 301

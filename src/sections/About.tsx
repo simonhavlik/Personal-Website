@@ -112,12 +112,6 @@ const About = () => {
               Economics student passionate about <span className="text-blue-600">market research</span> and <span className="text-blue-600">data-driven investment analysis</span>
             </h3>
 
-            <p className="sr-only">
-              Šimon Havlík (Simon Havlik Prague, Simon Czechia, Šimon investor, Šimon Havlík ekonom,
-              Šimon Havlík VŠE) je finanční analytik a student ekonomie na Vysoké škole ekonomické
-              v Praze. Věnuje se akciovým analýzám, financím a datové analýze. LinkedIn: linkedin.com/in/simonhavlik.
-            </p>
-            
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 My journey into economics began with a national thesis competition win, which opened doors to VŠE Prague — one of Central Europe's premier business schools. This achievement fueled my passion for understanding complex economic systems.

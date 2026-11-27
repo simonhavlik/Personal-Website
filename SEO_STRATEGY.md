@@ -22,26 +22,21 @@ research-interest section, not a consulting service.
 - OG + Twitter cards pointing at a real `og-image.png` (1200×630)
 - Valid JSON-LD: `ProfilePage` + `Person` (financial-analyst job titles, VŠE alumniOf,
   LinkedIn/GitHub sameAs), `WebSite`, `ProfessionalService` (Prague)
-- `<noscript>` fallback with indexable bilingual bio (the app is client-rendered)
+- `<noscript>` fallback with a short bilingual bio for visitors without JavaScript
 - Preconnect to fonts + preload of hero portrait
 
-### On-page (invisible only — no visible copy changes)
+### On-page
 
-- `sr-only` bilingual keyword paragraphs in Hero and About (name variants CZ/EN)
+- The name is visible in the Hero, the About heading and the footer
 - Descriptive image `alt` text (portraits)
-
-### Edge routes (`functions/seo-routes.js`)
-
-Lightweight server-rendered landing pages with self-canonicals and Person schema:
-
-- `/simon-havlik`, `/simon-havlik-prague`, `/simon-prague`, `/simon-czechia` → person page
-- `/financni-analytik`, `/ekonom-vse`, `/investor`, `/financial-analyst`, `/equity-research` → analyst page
-- Legacy China paths (`/konzultant-pro-cinu`, `/investice-do-ciny`, …) → kept alive for
-  backlinks, framed as research interest
+- No hidden keyword text: Google treats invisible keyword copy as spam
 
 ### Redirects (`public/_redirects`)
 
-Name/finance aliases plus all legacy China URLs (link equity preserved).
+Short links (`/cv`, `/linkedin`, `/o-mne`, `/analyzy`, `/kontakt`, analysis links).
+The keyword landing pages that `functions/seo-routes.js` used to serve were removed
+(Google counts them as doorway pages); their old URLs 301 to the home page so any
+indexed copies consolidate there.
 
 ### Crawlers (`public/robots.txt`)
 
