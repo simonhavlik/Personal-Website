@@ -117,7 +117,7 @@ const About = () => {
                 I study economics at VŠE Prague, where I'm in the top 10% of my class. I was admitted through a placement in the national competition for the best high school thesis in economics.
               </p>
               <p>
-                At Klub Investorů I work as a financial analyst. I've written more than ten equity research reports using DCF, sum-of-the-parts and comparable company analysis, and I'm the valuation lead for our team in the CFA Institute Research Challenge. I also built the club's portfolio platform and my own portfolio optimizer.
+                At Klub Investorů I work as a financial analyst. I've written more than 20 equity analyses and investment presentations using DCF, sum-of-the-parts and comparable company analysis, and I'm the valuation lead for our team in the CFA Institute Research Challenge. I also built the club's portfolio platform and my own portfolio optimizer.
               </p>
               <p>
                 Many of my analyses cover Chinese companies, among them Bilibili, Chagee and Tencent. I spent a semester at Xi'an Jiaotong-Liverpool University in Suzhou and two summers learning Mandarin in Beijing and Shanghai, and I hold HSK 3.
