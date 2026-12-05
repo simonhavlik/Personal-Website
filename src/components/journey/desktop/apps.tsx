@@ -1119,21 +1119,12 @@ export const SettingsApp = ({
               </div>
               {[
                 ['Architecture', 'ARM6or7'],
-                ['Host', 'ShmackBook Bro'],
-                ['Kernel', '6.7.0-intamvidia-generic'],
-                ['Uptime', `${ageSince(2004, 6, 26)} (since 26. 06. 2004)`],
                 ['GPU', '8x AI Training GPUs — H200 cluster, obviously'],
-                ['Memory', '5 KB / 16 TiB (floppy disk rack)'],
+                ['WM', 'Quartz Compositor'],
+                ['Uptime', `${ageSince(2004, 6, 26)} (since 26. 06. 2004)`],
+                ['Memory', '5 KB / 16 TiB'],
                 ['Startup disk', 'Floppy Disk Rack'],
-                ['Display', '5120x2880 @ 420Hz (Retina 5K Okularis)'],
-                ['Desktop', 'Aqua (Shmack edition)'],
-                ['Window manager', 'Quartz Compositor'],
-                ['Shell', 'zsh 5.9'],
-                ['Terminal', 'shmack-term 6.7'],
-                ['WiFi', 'WiFi 6.7 — “idk_pass” (signal: exquisite)'],
-                ['Sharpe', '4.20 (do not fact-check this)'],
-                ['Locale', 'en_US.UTF-8 · cs_CZ.UTF-8 · zh_CN.UTF-8'],
-                ['Battery', '180% — never dips, like the portfolio'],
+                ['Display', 'Retina 5K Okularis'],
                 ['Serial number', 'SHMACK-2026-SIMON'],
               ].map(([key, value]) => (
                 <div key={key} className="flex justify-between gap-4 border-b border-black/5 py-1">
