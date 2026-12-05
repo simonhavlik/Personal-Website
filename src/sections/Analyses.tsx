@@ -33,6 +33,20 @@ interface AnalysisDoc {
 
 const analyses: AnalysisDoc[] = [
   {
+    id: 10,
+    title: 'CATL Equity Research',
+    subtitle: 'Global Battery & Energy Storage Leader',
+    description: 'Full equity research report on Contemporary Amperex Technology (CATL, 300750.SZ / 3750.HK): global battery share, EV and energy-storage demand, technology roadmap, margin and cash-flow quality, and a CFA-style valuation with scenarios and risks.',
+    type: 'analysis',
+    date: 'Nov 2026',
+    pages: 13,
+    pdfUrl: '/analyses/CATL_Havlik.pdf',
+    thumbnailColor: 'from-sky-500 to-cyan-600',
+    icon: BarChart3,
+    tags: ['Batteries', 'China', 'Valuation'],
+    language: 'en'
+  },
+  {
     id: 1,
     title: 'Bilibili Equity Analysis',
     subtitle: 'EM Technology & Entertainment',
@@ -46,20 +60,6 @@ const analyses: AnalysisDoc[] = [
     tags: ['Equity Research', 'Technology', 'China'],
     language: 'cs',
     featured: true
-  },
-  {
-    id: 10,
-    title: 'CATL Equity Research',
-    subtitle: 'Global Battery & Energy Storage Leader',
-    description: 'Full equity research report on Contemporary Amperex Technology (CATL, 300750.SZ / 3750.HK): global battery share, EV and energy-storage demand, technology roadmap, margin and cash-flow quality, and a CFA-style valuation with scenarios and risks.',
-    type: 'analysis',
-    date: 'Nov 2026',
-    pages: 13,
-    pdfUrl: '/analyses/CATL_Havlik.pdf',
-    thumbnailColor: 'from-sky-500 to-cyan-600',
-    icon: BarChart3,
-    tags: ['Batteries', 'China', 'Valuation'],
-    language: 'en'
   },
   {
     id: 2,
