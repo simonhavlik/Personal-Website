@@ -7,9 +7,19 @@ export interface DesktopDoc {
   kind: 'analysis' | 'presentation' | 'cv';
   pdfUrl: string;
   featured?: boolean;
+  iie?: boolean;
 }
 
 export const docs: DesktopDoc[] = [
+  {
+    id: 11,
+    title: 'CATL Equity Research',
+    subtitle: 'Global Battery & Energy Storage Leader',
+    date: 'Nov 2026',
+    pages: 13,
+    kind: 'analysis',
+    pdfUrl: '/analyses/CATL_Havlik.pdf',
+  },
   {
     id: 1,
     title: 'Bilibili Equity Analysis',
@@ -47,16 +57,27 @@ export const docs: DesktopDoc[] = [
     kind: 'presentation',
     pdfUrl: '/presentations/presentation_BILI.pdf',
     featured: true,
+    iie: true,
+  },
+  {
+    id: 12,
+    title: 'CATL Investment Case',
+    subtitle: 'Battery Technology & Energy Storage',
+    date: 'Nov 2026',
+    pages: 23,
+    kind: 'presentation',
+    pdfUrl: '/presentations/presentation_CATL.pdf',
   },
   {
     id: 4,
-    title: 'Chagee Investment Case',
+    title: 'Chagee Investment Case (IIE)',
     subtitle: 'High Risk, High Reward Opportunity',
     date: 'Nov 2024',
     pages: 20,
     kind: 'presentation',
     pdfUrl: '/presentations/presentation_Chagee.pdf',
     featured: true,
+    iie: true,
   },
   {
     id: 5,
@@ -138,6 +159,16 @@ export const projects: DesktopProject[] = [
     previewUrl: 'https://optimizer.havliksimon.eu/',
     liveUrl: 'https://optimizer.havliksimon.eu/',
     github: 'https://github.com/simonhavlik/Portfolio-Optimization-Model',
+  },
+  {
+    id: 3,
+    title: 'Verxl Protocol',
+    shortTitle: 'Verxl',
+    description: 'Clearing layer for AI inference: one OpenAI-compatible endpoint, encrypted chat, USDC settlement at 50 bps.',
+    tags: ['Solidity', 'Aragon OSx', 'OpenAI API', 'USDC'],
+    previewUrl: 'https://verxl.com/',
+    liveUrl: 'https://verxl.com/',
+    github: 'https://github.com/simonhavlik/verxl-protocol',
   },
 ];
 

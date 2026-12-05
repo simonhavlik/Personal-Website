@@ -115,6 +115,7 @@ export const ROOT: VDir = {
       name: 'analyses',
       dirs: [],
       files: [
+        { name: 'catl_equity_research.pdf', kind: 'pdf', docId: 11 },
         { name: 'bilibili_equity_analysis.pdf', kind: 'pdf', docId: 1 },
         { name: 'tuya_inc_analysis.pdf', kind: 'pdf', docId: 2 },
         { name: 'alphabet_google_analysis.pdf', kind: 'pdf', docId: 3 },
@@ -126,7 +127,8 @@ export const ROOT: VDir = {
       dirs: [],
       files: [
         { name: 'bilibili_investment_case_iie.pdf', kind: 'pdf', docId: 7 },
-        { name: 'chagee_investment_case.pdf', kind: 'pdf', docId: 4 },
+        { name: 'catl_investment_case.pdf', kind: 'pdf', docId: 12 },
+        { name: 'chagee_investment_case_iie.pdf', kind: 'pdf', docId: 4 },
         { name: 'tencent_investment_case.pdf', kind: 'pdf', docId: 5 },
       ],
     },

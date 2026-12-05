@@ -487,6 +487,7 @@ const hostOf = (url: string) => {
 const initialTabs: BrowserTab[] = [
   { id: 1, title: projects[0].shortTitle, url: projects[0].previewUrl },
   { id: 2, title: projects[1].shortTitle, url: projects[1].previewUrl },
+  { id: 5, title: projects[2].shortTitle, url: projects[2].previewUrl },
   { id: 3, title: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Main_Page' },
   { id: 4, title: 'Search', url: SEARCH_HOME },
 ];
@@ -680,9 +681,11 @@ export const FinderApp = ({ onOpen }: { onOpen: (doc: DesktopDoc) => void }) => 
               onDoubleClick={() => onOpen(doc)}
               onClick={() => onOpen(doc)}
               className={`flex flex-col items-center gap-1.5 rounded-lg p-2 text-center transition-all ${
-                doc.featured
-                  ? 'bg-amber-50/40 ring-1 ring-amber-300/60 hover:ring-amber-400/70'
-                  : 'hover:bg-blue-50'
+                doc.iie
+                  ? 'iie-shine relative overflow-hidden bg-amber-50/70 ring-2 ring-amber-400 hover:ring-amber-500'
+                  : doc.featured
+                    ? 'bg-amber-50/40 ring-1 ring-amber-300/60 hover:ring-amber-400/70'
+                    : 'hover:bg-blue-50'
               }`}
             >
               {doc.kind === 'analysis' ? (
@@ -693,9 +696,11 @@ export const FinderApp = ({ onOpen }: { onOpen: (doc: DesktopDoc) => void }) => 
                 <Presentation className="h-9 w-9 text-purple-500" strokeWidth={1.3} />
               )}
               <span className="line-clamp-2 text-[11px] leading-tight text-gray-700">{doc.title}</span>
-              {doc.featured && (
+              {doc.iie ? (
+                <span className="iie-badge rounded px-1.5 py-px font-mono text-[8px] font-extrabold tracking-wide text-white">★ IIE</span>
+              ) : doc.featured ? (
                 <span className="font-mono text-[6px] uppercase tracking-[0.14em] text-amber-600/70">featured</span>
-              )}
+              ) : null}
               <span className="text-[10px] text-gray-400">
                 {section === 'documents'
                   ? `${doc.kind === 'cv' ? 'CV' : doc.kind === 'presentation' ? 'Deck' : 'Write-up'} · ${doc.pages}p`
