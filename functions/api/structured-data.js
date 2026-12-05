@@ -13,7 +13,7 @@ export async function onRequestGet(context) {
       "jobTitle": ["Konzultant pro čínské investice", "Analytik čínských trhů", "China Investment Analyst"],
       "description": "Profesionální konzultant pro investice do Číny a analytik čínských trhů z Prahy",
       "url": "https://simonhavlik.com/",
-      "email": "havlik.simon@post.cz",
+      "email": "me@simonhavlik.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Praha",

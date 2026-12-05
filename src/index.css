@@ -544,3 +544,46 @@ body.shmack-mode .custom-cursor {
     box-shadow: 0 0 24px -6px rgba(245, 158, 11, 0.6);
   }
 }
+
+/* IIE cards: stronger glow + moving sheen so they stand out from other research */
+@keyframes iie-glow {
+  0%, 100% { box-shadow: 0 0 20px -4px rgba(245, 158, 11, 0.6), 0 0 0 1px rgba(251, 191, 36, 0.5); }
+  50% { box-shadow: 0 0 42px -2px rgba(245, 158, 11, 1), 0 0 0 1px rgba(251, 191, 36, 0.9); }
+}
+
+@keyframes iie-sheen {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+.iie-shine {
+  animation: iie-glow 2.4s ease-in-out infinite;
+}
+
+.iie-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  pointer-events: none;
+  animation: iie-sheen 3.2s ease-in-out infinite;
+}
+
+.iie-badge {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iie-shine {
+    animation: none;
+    box-shadow: 0 0 30px -4px rgba(245, 158, 11, 0.9);
+  }
+  .iie-shine::after {
+    animation: none;
+    display: none;
+  }
+}

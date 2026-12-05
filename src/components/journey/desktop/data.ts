@@ -141,7 +141,7 @@ export const projects: DesktopProject[] = [
   },
 ];
 
-export const CONTACT_EMAIL = 'havlik.simon@post.cz';
+export const CONTACT_EMAIL = 'me@simonhavlik.com';
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xreaqlgy';
 
 export interface Wallpaper {

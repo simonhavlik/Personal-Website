@@ -67,4 +67,4 @@ index.html             shell, fonts, structured data
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/simonhavlik) · [GitHub](https://github.com/simonhavlik) · [havlik.simon@post.cz](mailto:havlik.simon@post.cz)
+[LinkedIn](https://www.linkedin.com/in/simonhavlik) · [GitHub](https://github.com/simonhavlik) · [me@simonhavlik.com](mailto:me@simonhavlik.com)

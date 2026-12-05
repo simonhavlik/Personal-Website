@@ -28,6 +28,7 @@ interface AnalysisDoc {
   tags: string[];
   language?: Language;
   featured?: boolean;
+  iie?: boolean;
 }
 
 const analyses: AnalysisDoc[] = [
@@ -45,6 +46,20 @@ const analyses: AnalysisDoc[] = [
     tags: ['Equity Research', 'Technology', 'China'],
     language: 'cs',
     featured: true
+  },
+  {
+    id: 10,
+    title: 'CATL Equity Research',
+    subtitle: 'Global Battery & Energy Storage Leader',
+    description: 'Full equity research report on Contemporary Amperex Technology (CATL, 300750.SZ / 3750.HK): global battery share, EV and energy-storage demand, technology roadmap, margin and cash-flow quality, and a CFA-style valuation with scenarios and risks.',
+    type: 'analysis',
+    date: 'Nov 2026',
+    pages: 13,
+    pdfUrl: '/analyses/CATL_Havlik.pdf',
+    thumbnailColor: 'from-sky-500 to-cyan-600',
+    icon: BarChart3,
+    tags: ['Batteries', 'China', 'Valuation'],
+    language: 'en'
   },
   {
     id: 2,
@@ -87,11 +102,26 @@ const analyses: AnalysisDoc[] = [
     icon: Presentation,
     tags: ['China', 'Media', 'Investment Case'],
     language: 'cs',
-    featured: true
+    featured: true,
+    iie: true
+  },
+  {
+    id: 11,
+    title: 'CATL Investment Case',
+    subtitle: 'Battery Technology & Energy Storage',
+    description: 'Investment presentation on CATL covering its position in EV and stationary batteries, technology and cost leadership, global expansion, and the valuation framework with key risks.',
+    type: 'presentation',
+    date: 'Nov 2026',
+    pages: 23,
+    pdfUrl: '/presentations/presentation_CATL.pdf',
+    thumbnailColor: 'from-sky-500 to-blue-600',
+    icon: Presentation,
+    tags: ['Batteries', 'China', 'Investment Case'],
+    language: 'cs'
   },
   {
     id: 4,
-    title: 'Chagee Investment Case',
+    title: 'Chagee Investment Case (IIE)',
     subtitle: 'High Risk, High Reward Opportunity',
     description: 'Contrarian investment thesis on Chagee, a leading Chinese tea chain. Despite recent stock decline, presents potential value opportunity through store expansion, brand moat, and margin recovery. High risk with significant upside potential.',
     type: 'presentation',
@@ -101,7 +131,8 @@ const analyses: AnalysisDoc[] = [
     thumbnailColor: 'from-emerald-500 to-teal-600',
     icon: Presentation,
     tags: ['High Risk/Reward', 'Consumer', 'Value'],
-    featured: true
+    featured: true,
+    iie: true
   },
   {
     id: 5,
@@ -237,60 +268,61 @@ const Analyses = () => {
       <div
         key={doc.id}
         onClick={() => switchDocument(doc)}
-        className={`gloss-card group relative rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer ${
+        className={`gloss-card group relative rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${
           isActive 
             ? 'ring-2 ring-gray-900 shadow-xl scale-[1.02]' 
-            : doc.featured
-              ? 'featured-glow ring-2 ring-amber-400/70 hover:ring-amber-500'
-              : 'ring-1 ring-gray-200 hover:ring-gray-400 hover:shadow-lg'
+            : doc.iie
+              ? 'iie-shine ring-2 ring-amber-400 hover:ring-amber-500'
+              : doc.featured
+                ? 'featured-glow ring-2 ring-amber-400/70 hover:ring-amber-500'
+                : 'ring-1 ring-gray-200 hover:ring-gray-400 hover:shadow-lg'
         }`}
       >
         <div className="flex">
           {/* Thumbnail */}
-          <div className={`w-16 h-full min-h-[64px] bg-gradient-to-br ${doc.thumbnailColor} relative flex-shrink-0`}>
+          <div className={`w-11 bg-gradient-to-br ${doc.thumbnailColor} relative flex-shrink-0 flex flex-col items-center justify-center gap-0.5`}>
             <div className="absolute inset-0 bg-black/10" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Icon className="w-5 h-5 text-white/90" />
-            </div>
-            
-            {/* Page count badge */}
-            <div className="absolute bottom-1.5 left-1.5 right-1.5">
-              <div className="bg-white/90 backdrop-blur-sm rounded px-1.5 py-0.5 text-center">
-                <span className="text-[9px] font-bold text-gray-800">{doc.pages}p</span>
-              </div>
-            </div>
+            <Icon className="relative w-4 h-4 text-white/90" />
+            <span className="relative text-[9px] font-bold text-white leading-none">{doc.pages}p</span>
 
             {/* Active indicator */}
             {isActive && (
-              <div className="absolute top-2 left-2 w-5 h-5 rounded-full bg-white flex items-center justify-center">
-                <ChevronRight className="w-3 h-3 text-gray-900" />
+              <div className="absolute top-1 left-1 w-3.5 h-3.5 rounded-full bg-white flex items-center justify-center">
+                <ChevronRight className="w-2.5 h-2.5 text-gray-900" />
               </div>
             )}
           </div>
           
           {/* Content */}
-          <div className="flex-1 px-2.5 py-1.5 bg-white">
-            <p className="text-[9px] text-gray-400 mb-0.5">{doc.date}</p>
-            <h3 className={`font-bold text-[13px] leading-tight mb-0.5 transition-colors ${
-              isActive ? 'text-gray-900' : 'text-gray-700 group-hover:text-gray-900'
-            }`}>
-              {doc.title}
-            </h3>
-            <p className="text-[9.5px] text-gray-500 mb-1">{doc.subtitle}</p>
+          <div className="flex-1 min-w-0 px-2.5 py-1 bg-white">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className={`font-bold text-[12.5px] leading-tight truncate transition-colors ${
+                isActive ? 'text-gray-900' : 'text-gray-700 group-hover:text-gray-900'
+              }`}>
+                {doc.title}
+              </h3>
+              <span className="text-[9px] text-gray-400 flex-shrink-0">{doc.date}</span>
+            </div>
+            <p className="text-[9.5px] leading-tight text-gray-500 truncate mt-px">{doc.subtitle}</p>
             
             {/* Tags + Language */}
-            <div className="flex flex-wrap gap-1 items-center">
+            <div className="flex flex-wrap gap-1 items-center mt-0.5">
+              {doc.iie && (
+                <span className="iie-badge px-1.5 py-px rounded text-[9px] font-extrabold tracking-wide text-white">
+                  ★ IIE
+                </span>
+              )}
               {doc.tags.slice(0, 2).map((tag, i) => (
                 <span
                   key={i}
-                  className="px-1.5 py-0.5 bg-gray-100 rounded text-[9px] font-medium text-gray-600"
+                  className="px-1.5 py-px bg-gray-100 rounded text-[9px] font-medium text-gray-600"
                 >
                   {tag}
                 </span>
               ))}
               {doc.language === 'cs' && (
                 <span
-                  className="px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded text-[9px] font-medium"
+                  className="px-1.5 py-px bg-amber-100 text-amber-700 rounded text-[9px] font-medium"
                   title="Document in Czech - Translate available"
                 >
                   CZ → EN
@@ -359,12 +391,12 @@ const Analyses = () => {
         <div className="flex flex-col lg:flex-row gap-6 px-6 md:px-12 lg:px-16">
           
           {/* LEFT: Two separate sections for Analyses and Presentations */}
-          <div className="w-full lg:w-[400px] xl:w-[420px] flex-shrink-0 space-y-4">
+          <div className="w-full lg:w-[400px] xl:w-[420px] flex-shrink-0 space-y-2.5">
             
             {/* ANALYSES SECTION */}
             <div ref={analysesListRef}>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-100 rounded-lg">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="flex items-center gap-2 px-2.5 py-1 bg-blue-100 rounded-lg">
                   <BarChart3 className="w-4 h-4 text-blue-600" />
                   <span className="text-sm font-semibold text-blue-700">Analyses</span>
                 </div>
@@ -372,15 +404,15 @@ const Analyses = () => {
                 <span className="text-xs text-gray-400">{analysisDocs.length} documents</span>
               </div>
               
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {analysisDocs.map(renderDocCard)}
               </div>
             </div>
 
             {/* PRESENTATIONS SECTION */}
             <div ref={presentationsListRef}>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-purple-100 rounded-lg">
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="flex items-center gap-2 px-2.5 py-1 bg-purple-100 rounded-lg">
                   <Sparkles className="w-4 h-4 text-purple-600" />
                   <span className="text-sm font-semibold text-purple-700">Presentations</span>
                 </div>
@@ -388,7 +420,7 @@ const Analyses = () => {
                 <span className="text-xs text-gray-400">{presentationDocs.length} documents</span>
               </div>
               
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {presentationDocs.map(renderDocCard)}
               </div>
             </div>

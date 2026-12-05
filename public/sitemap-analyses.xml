@@ -25,6 +25,22 @@
     <priority>0.7</priority>
   </url>
   
+  <!-- CATL Equity Research -->
+  <url>
+    <loc>https://simonhavlik.com/analyses/CATL_Havlik.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
+  <!-- CATL Investment Case presentation -->
+  <url>
+    <loc>https://simonhavlik.com/presentations/presentation_CATL.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.85</priority>
+  </url>
+  
   <!-- Tencent Presentation - China Tech Giant -->
   <url>
     <loc>https://simonhavlik.com/presentations/presentation_Tencent.pdf</loc>

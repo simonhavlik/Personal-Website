@@ -18,8 +18,8 @@ const contactInfo: ContactItem[] = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'havlik.simon@post.cz',
-    href: 'mailto:havlik.simon@post.cz'
+    value: 'me@simonhavlik.com',
+    href: 'mailto:me@simonhavlik.com'
   },
   {
     icon: Linkedin,
@@ -38,7 +38,7 @@ const contactInfo: ContactItem[] = [
     label: 'Phone',
     value: 'Redacted for privacy',
     hoverValue: 'Shared via email',
-    href: 'mailto:havlik.simon@post.cz'
+    href: 'mailto:me@simonhavlik.com'
   }
 ];
 
@@ -258,7 +258,7 @@ const Contact = () => {
                     {error}{' '}
                     <a
                       className="font-medium underline"
-                      href={`mailto:havlik.simon@post.cz?subject=${encodeURIComponent(
+                      href={`mailto:me@simonhavlik.com?subject=${encodeURIComponent(
                         formData.subject || 'Website enquiry'
                       )}&body=${encodeURIComponent(formData.message)}`}
                     >
