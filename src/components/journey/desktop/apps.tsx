@@ -11,7 +11,7 @@ import PdfFrame from '../../PdfFrame';
 import { WALLPAPERS, CONTACT_EMAIL, FORMSPREE_ENDPOINT, docs, projects, type DesktopDoc } from './data';
 import {
   SCRIPT, SEG_STARTS, TOTAL_CHARS, seg, line, getDir, joinPath, ROOT,
-  HELP, NEOFETCH, NEO_INFO, HTOP, NANO, JARGON, EDUCATION_LOG, type Seg,
+  HELP, NEOFETCH, NEO_INFO, HTOP, NANO, JARGON, EDUCATION_LOG, ageSince, type Seg,
 } from './terminal';
 import { LUCY_ROWS } from './lucyArt';
 
@@ -1107,25 +1107,38 @@ export const SettingsApp = ({
           <div className="flex flex-col items-center pt-4 text-center">
             <Apple className="h-12 w-12 text-gray-800" fill="currentColor" />
             <h3 className="mt-3 text-xl font-semibold">Shmack OS 67</h3>
-            <p className="mb-6 text-[12px] text-gray-500">“Sun Tzu” — Art of War edition, 495 BCE</p>
-            <dl className="w-full max-w-xs space-y-1 text-[12px]">
+            <p className="mb-6 text-[12px] text-gray-500">“Sun Tzu” ARM6or7 (495 BCE, Art of War edition)</p>
+            <dl className="w-full max-w-sm space-y-1 text-[12px]">
               <div className="flex items-center justify-between border-b border-black/5 py-1">
-                <dt className="text-gray-500">Chip</dt>
+                <dt className="text-gray-500">CPU</dt>
                 <dd className="font-medium text-gray-800">
                   SmoothBrain Silicon{' '}
                   <span className="text-[15px] font-bold text-gray-900">M∞</span>
+                  {' '}@ 6.9GHz
                 </dd>
               </div>
               {[
                 ['Architecture', 'ARM6or7'],
-                ['Memory', '5 KB / 16 TiB'],
+                ['Host', 'ShmackBook Bro'],
+                ['Kernel', '6.7.0-intamvidia-generic'],
+                ['Uptime', `${ageSince(2004, 6, 26)} (since 26. 06. 2004)`],
+                ['GPU', '8x AI Training GPUs — H200 cluster, obviously'],
+                ['Memory', '5 KB / 16 TiB (floppy disk rack)'],
                 ['Startup disk', 'Floppy Disk Rack'],
-                ['Display', 'Retina 5K Okularis'],
+                ['Display', '5120x2880 @ 420Hz (Retina 5K Okularis)'],
+                ['Desktop', 'Aqua (Shmack edition)'],
+                ['Window manager', 'Quartz Compositor'],
+                ['Shell', 'zsh 5.9'],
+                ['Terminal', 'shmack-term 6.7'],
+                ['WiFi', 'WiFi 6.7 — “idk_pass” (signal: exquisite)'],
+                ['Sharpe', '4.20 (do not fact-check this)'],
+                ['Locale', 'en_US.UTF-8 · cs_CZ.UTF-8 · zh_CN.UTF-8'],
+                ['Battery', '180% — never dips, like the portfolio'],
                 ['Serial number', 'SHMACK-2026-SIMON'],
               ].map(([key, value]) => (
-                <div key={key} className="flex justify-between border-b border-black/5 py-1">
-                  <dt className="text-gray-500">{key}</dt>
-                  <dd className="font-medium text-gray-800">{value}</dd>
+                <div key={key} className="flex justify-between gap-4 border-b border-black/5 py-1">
+                  <dt className="shrink-0 text-gray-500">{key}</dt>
+                  <dd className="text-right font-medium text-gray-800">{value}</dd>
                 </div>
               ))}
             </dl>

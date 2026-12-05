@@ -228,7 +228,7 @@ const kvSegs = (key: string, ...value: Seg[]): Seg[] => [
   ...value,
 ];
 
-const ageSince = (year: number, month: number, day: number): string => {
+export const ageSince = (year: number, month: number, day: number): string => {
   const now = new Date();
   const then = new Date(year, month - 1, day);
   let years = now.getFullYear() - then.getFullYear();
@@ -272,9 +272,9 @@ export const NEO_INFO: Seg[][] = [
   kv('Host', 'ShmackBook Bro'),
   kv('Kernel', '6.7.0-intamvidia-generic'),
   kv('Uptime', `${ageSince(2004, 6, 26)} (since 26. 06. 2004)`),
-  kv('Packages', '9 milestones, 47 skills, 3 cities'),
+  kv('Packages', '9 milestones, 47 skills'),
   kv('Shell', 'zsh 5.9'),
-  kv('Resolution', '5120x2880 @ 60Hz (Retina 5K Okularis)'),
+  kv('Resolution', '5120x2880 @ 420Hz (Retina 5K Okularis)'),
   kv('DE', 'Aqua (Shmack edition)'),
   kv('WM', 'Quartz Compositor'),
   kv('Terminal', 'shmack-term 6.7'),
