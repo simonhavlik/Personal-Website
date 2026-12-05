@@ -23,7 +23,6 @@ interface Project {
   previewUrl: string;  // For iframe preview
   liveUrl: string;     // For external links
   github: string;
-  embeddable?: boolean; // false = site blocks iframes, show a launch panel instead
 }
 
 const projects: Project[] = [
@@ -64,8 +63,7 @@ const projects: Project[] = [
     gradientBg: 'from-slate-800 via-emerald-700 to-teal-500',
     previewUrl: 'https://verxl.com/',
     liveUrl: 'https://verxl.com/',
-    github: 'https://github.com/simonhavlik/verxl-protocol',
-    embeddable: false
+    github: 'https://github.com/simonhavlik/verxl-protocol'
   }
 ];
 
@@ -338,8 +336,8 @@ const Projects = () => {
                           : 'ring-1 ring-gray-200 hover:ring-gray-400 hover:shadow-xl'
                       }`}
                     >
-                      {/* Header with gradient */}
-                      <div className={`h-10 bg-gradient-to-r ${project.gradientBg} relative overflow-hidden`}>
+                      {/* Header with gradient: icon, title and badge in one row */}
+                      <div className={`bg-gradient-to-r ${project.gradientBg} relative overflow-hidden px-3.5 py-2.5`}>
                         <div className="absolute inset-0 bg-black/10" />
                         
                         {/* Pattern overlay */}
@@ -347,40 +345,35 @@ const Projects = () => {
                           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
                         }} />
                         
-                        <div className="absolute top-1 left-3">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center backdrop-blur-md border transition-all ${
+                        <div className="relative flex items-center gap-3">
+                          <div className={`w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center backdrop-blur-md border transition-all ${
                             isActive 
                               ? 'bg-white/30 border-white/50' 
                               : 'bg-white/20 border-white/30'
                           }`}>
-                            <Icon className="w-4 h-4 text-white" />
+                            <Icon className="w-[18px] h-[18px] text-white" />
                           </div>
-                        </div>
-                        
-                        <div className="absolute top-2 right-3">
-                          <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium backdrop-blur-md border transition-all ${
+                          <h3 className="flex-1 min-w-0 text-[15px] leading-tight font-bold text-white">
+                            {project.title}
+                          </h3>
+                          <span className={`flex-shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium backdrop-blur-md border transition-all ${
                             isActive 
                               ? 'bg-white/30 text-white border-white/50' 
                               : 'bg-white/20 text-white/90 border-white/30'
                           }`}>
                             {isActive && <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />}
-                            {isActive ? 'Live Preview' : `Project ${index + 1}`}
+                            {isActive ? 'Live' : `#${index + 1}`}
                           </span>
                         </div>
                       </div>
                       
                       {/* Content */}
-                      <div className="px-3.5 py-2.5">
-                        <h3 className={`text-[15px] leading-tight font-bold mb-1 transition-colors ${
-                          isActive ? 'text-gray-900' : 'text-gray-700 group-hover:text-gray-900'
-                        }`}>
-                          {project.title}
-                        </h3>
-                        <p className="text-gray-600 text-[12px] leading-snug mb-2">
+                      <div className="px-3.5 py-3">
+                        <p className="text-gray-600 text-[13px] leading-snug mb-2.5">
                           {project.description}
                         </p>
                         
-                        {/* Tags */}
+                      {/* Tags */}
                         <div className="flex flex-wrap gap-1 mb-2">
                           {project.tags.map((tag, i) => (
                             <span
@@ -398,11 +391,7 @@ const Projects = () => {
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              if (project.embeddable === false) {
-                                window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-                              } else {
-                                openFullscreen(project.previewUrl, project.title);
-                              }
+                              openFullscreen(project.previewUrl, project.title);
                             }}
                             className={`flex-1 flex items-center justify-center gap-2 px-3 py-1 text-[13px] font-semibold rounded-lg transition-all ${
                               isActive 
@@ -410,10 +399,8 @@ const Projects = () => {
                                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             }`}
                           >
-                            {project.embeddable === false
-                              ? <ExternalLink className="w-4 h-4" />
-                              : <Maximize2 className="w-4 h-4" />}
-                            {project.embeddable === false ? 'Open site' : 'Fullscreen'}
+                            <Maximize2 className="w-4 h-4" />
+                            Fullscreen
                           </button>
                           
                           <a
@@ -467,7 +454,6 @@ const Projects = () => {
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    {activeProject.embeddable !== false && (
                     <button
                       onClick={() => openFullscreen(activeProject.previewUrl, activeProject.title)}
                       className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
@@ -475,7 +461,6 @@ const Projects = () => {
                       <Maximize2 className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">Expand</span>
                     </button>
-                    )}
                     <a
                       href={activeProject.liveUrl}
                       target="_blank"
@@ -490,27 +475,7 @@ const Projects = () => {
                 
                 {/* Iframe Container - Tall */}
                 <div ref={iframeWrapRef} className="relative flex-1 bg-gray-100 min-h-[500px] lg:min-h-0">
-                  {activeProject.embeddable === false ? (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8 bg-gradient-to-br from-gray-900 via-gray-900 to-emerald-950">
-                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${activeProject.gradientBg} flex items-center justify-center mb-5`}>
-                        <activeProject.icon className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-white mb-2">{activeProject.title}</h3>
-                      <p className="max-w-md text-sm text-gray-400 leading-relaxed mb-6">
-                        {activeProject.description}
-                      </p>
-                      <a
-                        href={activeProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-gray-900 font-semibold hover:bg-gray-200 transition-colors"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        Open verxl.com
-                      </a>
-                      <span className="mt-3 text-xs text-gray-500">This site does not allow embedding, so it opens in a new tab.</span>
-                    </div>
-                  ) : (iframeLoading || !showIframe) && (
+                  {(iframeLoading || !showIframe) && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 z-10">
                       <div className="relative">
                         <div className={`w-16 h-16 rounded-full border-4 border-gray-700 border-t-${activeProject.color}-500 animate-spin`} />
@@ -518,7 +483,7 @@ const Projects = () => {
                       <span className="mt-4 text-sm text-gray-400">Loading {activeProject.shortTitle}...</span>
                     </div>
                   )}
-                  {showIframe && activeProject.embeddable !== false && (
+                  {showIframe && (
                   <iframe
                     key={activeProject.id}
                     src={activeProject.previewUrl}
