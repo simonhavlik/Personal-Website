@@ -46,8 +46,8 @@ const POINTS: { icon: typeof Cpu; title: string; text: string }[] = [
   },
   {
     icon: Network,
-    title: 'Routing by the job',
-    text: 'Requests a person waits on go to the fastest model and batch work goes to free tiers, with the local GPU taking the overflow. The router handles fallbacks, budgets and rate limits.',
+    title: 'Routing engines',
+    text: 'I built routing engines that switch between models efficiently and fall back to another one automatically when a model fails.',
   },
   {
     icon: Gauge,
