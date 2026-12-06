@@ -79,6 +79,7 @@ export interface TerminalActions {
   openTrash: () => void;
   openMail: () => void;
   openSiri: () => void;
+  openAbout: () => void;
 }
 
 export const TerminalApp = ({ count, actions }: { count: number; actions: TerminalActions }) => {
@@ -89,6 +90,8 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
   const [input, setInput] = useState('');
   const [cleared, setCleared] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [history, setHistory] = useState<string[]>([]);
+  const histIdx = useRef(-1);
 
   const introDone = count >= TOTAL_CHARS;
 
@@ -103,7 +106,7 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
 
   const append = (out: Seg[][]) => setLines((prev) => [...prev, ...out]);
 
-  const runCommand = async (raw: string) => {
+  const runOne = async (raw: string, cwd: string, go: (dir: string) => void) => {
     const trimmed = raw.trim();
     const [cmd, ...rest] = trimmed.split(/\s+/);
     const arg = rest.join(' ');
@@ -114,6 +117,9 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
         return;
       case 'help':
         return append(HELP);
+      case 'about':
+        actions.openAbout();
+        return append([line('Opening About This Shmack…', 'text-zinc-400')]);
       case 'pwd':
         return append([line(cwd, 'text-zinc-300')]);
       case 'ls':
@@ -143,12 +149,12 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
       }
       case 'cd': {
         if (!arg || arg === '~') {
-          setCwd('~');
+          go('~');
           return;
         }
         const target = joinPath(cwd, arg.replace(/\/$/, ''));
         if (getDir(target)) {
-          setCwd(target);
+          go(target);
           return;
         }
         return append([line(`cd: no such directory: ${arg}`, 'text-red-400')]);
@@ -234,11 +240,23 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
     }
   };
 
+  const runCommand = async (raw: string) => {
+    let dir = cwd;
+    for (const part of raw.split('&&')) {
+      await runOne(part, dir, (next) => {
+        dir = next;
+        setCwd(next);
+      });
+    }
+  };
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
     const raw = input;
     setInput('');
+    if (raw.trim()) setHistory((prev) => [...prev, raw]);
+    histIdx.current = -1;
     const echo: Seg[] = [
       seg('simon@shmackbook ', 'font-semibold text-emerald-400'),
       seg(`${cwd} `, 'font-semibold text-sky-400'),
@@ -331,6 +349,16 @@ export const TerminalApp = ({ count, actions }: { count: number; actions: Termin
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+              if (!history.length) return;
+              e.preventDefault();
+              let i = histIdx.current;
+              if (e.key === 'ArrowUp') i = i === -1 ? history.length - 1 : Math.max(0, i - 1);
+              else i = i === -1 ? -1 : i + 1 >= history.length ? -1 : i + 1;
+              histIdx.current = i;
+              setInput(i === -1 ? '' : history[i]);
+            }}
             spellCheck={false}
             autoComplete="off"
             aria-label="Terminal input"

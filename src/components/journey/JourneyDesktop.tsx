@@ -16,6 +16,7 @@ import {
 import { useTyping, TOTAL_CHARS } from './desktop/terminal';
 
 const DesktopWallpaper = lazy(() => import('./desktop/DesktopWallpaper'));
+const AboutShmack = lazy(() => import('./desktop/AboutShmack'));
 import DesktopToast from './desktop/DesktopToast';
 import { docs, projects, WALLPAPERS, CV_DOC_ID, type DesktopDoc } from './desktop/data';
 
@@ -46,7 +47,7 @@ const FigmaLogo = () => (
 
 type WinId =
   | 'terminal' | 'mail' | 'safari' | 'finder' | 'viewer'
-  | 'skills' | 'siri' | 'settings' | 'trash' | 'minecraft';
+  | 'skills' | 'siri' | 'settings' | 'trash' | 'minecraft' | 'verxl';
 
 interface Win extends Rect {
   open: boolean;
@@ -79,6 +80,7 @@ const initialWins = (b: Bounds): Record<WinId, Win> => {
     settings: { ...place(b, 720, 520, b.w * 0.14, b.h * 0.04), open: false, z: 17 },
     trash: { ...place(b, 700, 460, -b.w * 0.14, b.h * 0.05), open: false, z: 18 },
     minecraft: { ...place(b, Math.min(900, b.w - 80), 600, b.w * 0.08, b.h * 0.03), open: false, z: 19 },
+    verxl: { ...place(b, Math.min(1000, b.w - 80), Math.min(640, b.h - 160), b.w * 0.06, b.h * 0.02), open: false, z: 20 },
   };
   return Object.fromEntries(
     Object.entries(base).map(([id, w]) => [id, { ...w, minimized: false, maximized: false }])
@@ -96,7 +98,15 @@ const APP_NAME: Record<WinId, string> = {
   settings: 'System Settings',
   trash: 'Trash',
   minecraft: 'Minecraft',
+  verxl: 'Verxl',
 };
+
+const VerxlLogo = ({ className = 'h-6 w-6' }: { className?: string }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <path d="M5 6l11 20L27 6" fill="none" stroke="#b8f6dd" strokeWidth="2.6" />
+    <path d="M10 6l6 11 6-11" fill="none" stroke="#ffffff" strokeWidth="1.2" opacity="0.55" />
+  </svg>
+);
 
 const MenuRow = ({
   label,
@@ -145,6 +155,8 @@ const JourneyDesktop = () => {
   );
   const [safariKey, setSafariKey] = useState(0);
   const [launchpad, setLaunchpad] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const closeAbout = useCallback(() => setAboutOpen(false), []);
   const [lpQuery, setLpQuery] = useState('');
   const [cpu, setCpu] = useState(38);
   const [gpu, setGpu] = useState(61);
@@ -368,6 +380,7 @@ const JourneyDesktop = () => {
     { key: 'skills', label: 'Skills', icon: <Sparkles className="h-6 w-6" />, color: 'bg-gradient-to-b from-violet-400 to-fuchsia-600', onClick: () => toggleWin('skills'), active: wins.skills.open },
     { key: 'siri', label: 'Siri', icon: <Mic className="h-6 w-6" />, color: 'bg-gradient-to-b from-fuchsia-500 via-purple-500 to-sky-500', onClick: () => toggleWin('siri'), active: wins.siri.open },
     { key: 'settings', label: 'Settings', icon: <SettingsIcon className="h-6 w-6" />, color: 'bg-gradient-to-b from-slate-400 to-slate-600', onClick: () => toggleWin('settings'), active: wins.settings.open },
+    { key: 'verxl', label: 'Verxl', icon: <VerxlLogo />, color: 'bg-[#070a0f] ring-1 ring-white/15', onClick: () => toggleWin('verxl'), active: wins.verxl.open },
     { key: 'terminal', label: 'Terminal', icon: <Terminal className="h-6 w-6" />, color: 'bg-gradient-to-b from-zinc-700 to-zinc-900', onClick: () => toggleWin('terminal'), active: wins.terminal.open },
   ];
 
@@ -380,6 +393,7 @@ const JourneyDesktop = () => {
     { label: 'Figma (CV)', icon: <FigmaLogo />, color: 'bg-white ring-1 ring-black/10', action: () => openWin('viewer', CV_DOC_ID) },
     { label: 'Skills', icon: <Sparkles className="h-7 w-7" />, color: 'bg-gradient-to-b from-violet-400 to-fuchsia-600', action: () => openWin('skills') },
     { label: 'Siri', icon: <Mic className="h-7 w-7" />, color: 'bg-gradient-to-b from-fuchsia-500 via-purple-500 to-sky-500', action: () => openWin('siri') },
+    { label: 'Verxl', icon: <VerxlLogo className="h-9 w-9" />, color: 'bg-[#070a0f]', action: () => openWin('verxl') },
     { label: 'Minecraft', icon: <Gamepad2 className="h-7 w-7" />, color: 'bg-gradient-to-b from-emerald-400 to-green-700', action: () => openWin('minecraft') },
     { label: 'Settings', icon: <SettingsIcon className="h-7 w-7" />, color: 'bg-gradient-to-b from-slate-400 to-slate-600', action: () => openSettings('appearance') },
     { label: 'Wikipedia', icon: <Globe className="h-7 w-7" />, color: 'bg-gradient-to-b from-zinc-100 to-zinc-400 !text-gray-800', action: () => openSafari('Wikipedia') },
@@ -496,7 +510,7 @@ const JourneyDesktop = () => {
                 <span className="text-emerald-300">▲ +∞%</span>
               </div>
               <div className="flex justify-between">
-                <span>TUYA</span>
+                <span>CATL</span>
                 <span className="text-emerald-300">▲ +6.9%</span>
               </div>
               <div className="flex justify-between">
@@ -530,7 +544,7 @@ const JourneyDesktop = () => {
               </button>
               {openMenu === 'apple' && (
                 <div className={panelCls}>
-                  <MenuRow label="About This Mac" onSelect={() => openSettings('about')} />
+                  <MenuRow label="About This Shmack" onSelect={() => openSettings('about')} />
                   <div className="my-1 h-px bg-current opacity-10" />
                   <MenuRow label="System Settings…" onSelect={() => openSettings('appearance')} />
                   <div className="my-1 h-px bg-current opacity-10" />
@@ -761,6 +775,7 @@ const JourneyDesktop = () => {
                 openTrash: () => openWin('trash'),
                 openMail: () => openWin('mail'),
                 openSiri: () => openWin('siri'),
+                openAbout: () => setAboutOpen(true),
               }}
             />
           </MacWindow>
@@ -927,6 +942,36 @@ const JourneyDesktop = () => {
           >
             <MinecraftApp />
           </MacWindow>
+        )}
+
+        {wins.verxl.open && !wins.verxl.minimized && (
+          <MacWindow
+            title="Verxl"
+            rect={winRect(wins.verxl)}
+            bounds={bounds}
+            z={wins.verxl.z}
+            dark
+            solid
+            onFocus={() => focus('verxl')}
+            onChange={(r) => setRect('verxl', r)}
+            onClose={() => closeWin('verxl')}
+            onMinimize={() => minimizeWin('verxl')}
+            onMaximize={() => toggleMaximize('verxl')}
+          >
+            <iframe
+              src="https://verxl.com/"
+              title="Verxl"
+              loading="lazy"
+              className="h-full w-full border-0 bg-[#070a0f]"
+              allow="clipboard-write"
+            />
+          </MacWindow>
+        )}
+
+        {aboutOpen && (
+          <Suspense fallback={null}>
+            <AboutShmack onClose={closeAbout} />
+          </Suspense>
         )}
 
         {/* Dock */}

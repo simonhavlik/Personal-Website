@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import AIEffects from '../components/AIEffects';
 import gsap from 'gsap';
 import { ArrowUp, ArrowUpRight, Square, Cpu, Network, Gauge, Layers } from 'lucide-react';
 
@@ -370,6 +371,7 @@ const AI = () => {
       aria-labelledby="ai-heading"
       className="section relative overflow-hidden bg-gray-50/80 backdrop-blur-sm"
     >
+      <AIEffects />
       <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-6 md:px-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         {/* left: the pitch */}
         <div ref={titleRef} className="flex flex-col">

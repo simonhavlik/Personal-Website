@@ -149,7 +149,7 @@ const ChinaEffects = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div ref={sectionRef} className="section-fx absolute inset-0 overflow-hidden pointer-events-none">
       {/* Thunder flash overlay */}
       <div
         ref={flashRef}

@@ -587,3 +587,33 @@ body.shmack-mode .custom-cursor {
     display: none;
   }
 }
+
+/* About This Shmack (terminal `about`) */
+.about-shmack { animation: about-fade 0.5s ease-out both; }
+.about-shmack-glow {
+  background: radial-gradient(60% 45% at 50% 36%, rgba(120, 90, 255, 0.18), transparent 70%);
+  animation: about-glow 2.4s 1.4s ease-out both;
+}
+.about-shmack-title {
+  background: linear-gradient(90deg, #61bb46, #fdb827, #f5821f, #e03a3e, #963d97, #009ddc, #61bb46);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: about-rise 1.1s 2.1s cubic-bezier(0.16, 1, 0.3, 1) both, about-sheen 6s 3.2s linear infinite;
+}
+.about-shmack-in { animation: about-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes about-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes about-glow { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes about-rise { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes about-sheen { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-shmack, .about-shmack-glow, .about-shmack-title, .about-shmack-in { animation: none; }
+}
+
+/* Section backgrounds fade out at their edges so neighbouring sections blend instead of cutting */
+.section-fx {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+}
+.ai-orbit-in { animation: about-fade 1.2s ease-out both; }

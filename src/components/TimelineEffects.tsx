@@ -92,7 +92,7 @@ const TimelineEffects = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div ref={sectionRef} className="section-fx absolute inset-0 overflow-hidden pointer-events-none">
       {/* Particles container */}
       <div ref={particlesRef} className="absolute inset-0" style={{ zIndex: 2 }} />
 
