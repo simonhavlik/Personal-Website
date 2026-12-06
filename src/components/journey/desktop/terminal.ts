@@ -19,7 +19,7 @@ const LOG: LogEntry[] = [
     place: 'Prague',
     text: 'Economics and mathematics focus.',
     highlights: [
-      'Cambridge C1 Advanced (CAE) English certificate, January 2020',
+      'Cambridge C1 Advanced (CAE) English certificate, January 2024',
       'Placement in the national competition for the best high school thesis in economics, which got me into VŠE',
     ],
     skills: ['Mathematics', 'Academic Writing', 'English C1'],
