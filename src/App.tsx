@@ -9,6 +9,7 @@ import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Analyses from './sections/Analyses';
 import China from './sections/China';
+import AI from './sections/AI';
 
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
@@ -56,6 +57,9 @@ function App() {
         </section>
         <section id="china">
           <China />
+        </section>
+        <section id="ai">
+          <AI />
         </section>
         <section id="contact">
           <Contact />

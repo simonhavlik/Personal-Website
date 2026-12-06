@@ -21,6 +21,7 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
     { label: 'Projects', section: 'projects' },
     { label: 'Analyses', section: 'analyses' },
     { label: 'China', section: 'china' },
+    { label: 'AI', section: 'ai' },
     { label: 'Contact', section: 'contact' }
   ];
 

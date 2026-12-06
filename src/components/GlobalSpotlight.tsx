@@ -38,6 +38,11 @@ export const sectionThemes: Record<string, { primary: string; secondary: string;
     secondary: 'rgba(239, 68, 68, 0.10)',   // Light red
     accent: '#dc2626',
   },
+  ai: {
+    primary: 'rgba(217, 119, 87, 0.20)',    // Clay orange - AI
+    secondary: 'rgba(245, 158, 11, 0.10)',  // Amber
+    accent: '#d97757',
+  },
   contact: {
     primary: 'rgba(236, 72, 153, 0.20)',    // Pink - warm
     secondary: 'rgba(168, 85, 247, 0.10)',  // Purple

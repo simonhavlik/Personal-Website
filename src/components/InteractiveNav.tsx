@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { 
   Home, User, Route, Wrench, Briefcase, 
-  FileText, Globe, Mail, ChevronUp, type LucideIcon
+  FileText, Globe, Mail, ChevronUp, Bot, type LucideIcon
 } from 'lucide-react';
 
 interface NavItem {
@@ -20,6 +20,7 @@ const navItems: NavItem[] = [
   { id: 'projects', label: 'Projects', icon: Briefcase, color: 'bg-cyan-500' },
   { id: 'analyses', label: 'Analyses', icon: FileText, color: 'bg-amber-500' },
   { id: 'china', label: 'China', icon: Globe, color: 'bg-red-500' },
+  { id: 'ai', label: 'AI', icon: Bot, color: 'bg-orange-500' },
   { id: 'contact', label: 'Contact', icon: Mail, color: 'bg-pink-500' },
 ];
 

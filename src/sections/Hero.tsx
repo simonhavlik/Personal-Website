@@ -155,6 +155,7 @@ const Hero = () => {
           <a href="#projects" className="text-sm text-gray-600 hover:text-gray-900 transition-colors" aria-label="Go to Projects section">Projects</a>
           <a href="#analyses" className="text-sm text-gray-600 hover:text-gray-900 transition-colors" aria-label="Go to Analyses section">Analyses</a>
           <a href="#china" className="text-sm text-gray-600 hover:text-gray-900 transition-colors" aria-label="Go to China section">China</a>
+          <a href="#ai" className="text-sm text-gray-600 hover:text-gray-900 transition-colors" aria-label="Go to AI section">AI</a>
           <a href="#contact" className="text-sm text-gray-600 hover:text-gray-900 transition-colors" aria-label="Go to Contact section">Contact</a>
         </div>
         
