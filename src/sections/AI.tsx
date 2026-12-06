@@ -10,26 +10,54 @@ const MODEL = 'bonsai-2.5-27b';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
+// Sent only by this website, as the first message of every request. It never changes, so the
+// model server keeps it in its prompt cache and does not re-read it each turn. Verxl itself and
+// anyone else using the model never see it.
+const PROFILE = `You are the assistant on simonhavlik.com, the personal website of Šimon Havlík. Answer any question normally. When someone asks about Šimon, answer from the profile below and say when something is not in it. Never invent facts about him.
+
+Profile of Šimon Havlík (Prague, Czech Republic; me@simonhavlik.com; linkedin.com/in/simonhavlik; github.com/simonhavlik)
+
+Education
+- University of Economics and Business (VŠE), Prague. Bachelor's in Economics, 2024 to expected 2027, top 10% academic standing. Admitted through a placement in the National Best High School Thesis in Economics. Coursework in quantitative and applied methods, statistics, econometric modeling.
+- Study abroad at University of Liverpool (XJTLU, Chinese campus), Suzhou, Feb to Jun 2026.
+- Intensive Chinese at Donghua University, Shanghai (Jul to Sep 2026) and Beijing Foreign Studies University (Jul to Aug 2025).
+
+Experience
+- Klub Investorů, KI Asset Management, Prague. Financial Analyst (Equity Research) and Lead Developer since Oct 2024. Wrote 20+ equity analyses and investment presentations (Damodaran-style DCF, SOTP, comparable companies). Pitched Chagee (2025) and Bilibili (2026) at Investor Insight Evening. Builds financial models in Excel and Python.
+- CFA Institute Research Challenge, Valuation Lead in a team of 5 since Oct 2026. The team values Bezvavlasy, a retailer on the Prague Stock Exchange. He leads the valuation (20% of the score), built the DCF model and tested it against comparable companies and past acquisitions.
+
+Projects
+- Portfolio Optimizer (optimizer.simonhavlik.com; Python, CVXPY, Plotly, SQL). Markowitz optimization, Monte Carlo with 5,000 paths, VaR and CVaR, Fama-French 5-factor and PCA analysis, stress tests, an investor leaderboard and research packs on 13F filings.
+- KI Asset Management Platform (am.klubinvestoru.com; Python, Flask, SQL). Tracks a live student-managed portfolio against the S&P 500, FTSE All-World and EEMS, with user accounts, automated pricing, research publishing and CSV reporting.
+- Verxl (verxl.com; TypeScript, React, PostgreSQL, Cloudflare, Electron). Lead architect of a 3-person VŠE startup, an open-source AI platform routing one API to several model providers. Desktop and Android apps with encrypted chat and a coding agent. He designed the PostgreSQL data model and per-request usage logging.
+- He self-hosts language models. This chat runs Bonsai 2.5 27B on his own GPU in Prague, routed through Verxl.
+- Equity research on his site covers CATL, Bilibili, Chagee, Tencent, Geely, Lyft, Alphabet and Tuya.
+
+Skills
+- Finance. Financial modeling, valuation (DCF, WACC, SOTP, comparable companies, precedent transactions), scenario and sensitivity analysis, portfolio theory, risk analysis (VaR, CVaR, Monte Carlo), factor models (Fama-French).
+- Data and tech. Python for 8+ years (pandas, NumPy, SciPy), SQL (PostgreSQL, MySQL), advanced Excel including Python in Excel, R, TypeScript and React, Git, Linux, cloud (Cloudflare, Oracle Cloud, Render, Koyeb).
+- Languages. Czech (native), English (C1, CAE), German (B1), Mandarin (B1, HSK 3).`;
+
 const POINTS: { icon: typeof Cpu; title: string; text: string }[] = [
   {
     icon: Cpu,
     title: 'Inference on my own GPU',
-    text: 'A 27B model quantised to ternary weights, with multi-token-prediction drafting, served from a bare-metal box in Prague at about 40 tokens a second.',
+    text: 'A 27B model quantised to ternary weights, with multi-token-prediction drafting, runs on a bare-metal server in Prague at about 40 tokens a second.',
   },
   {
     icon: Network,
     title: 'Routing by the job',
-    text: 'Anything a person waits on goes to the fastest model, batch work to free tiers, and the local GPU catches the overflow. Fallbacks, budgets and rate limits live in the router.',
+    text: 'Requests a person waits on go to the fastest model and batch work goes to free tiers, with the local GPU taking the overflow. The router handles fallbacks, budgets and rate limits.',
   },
   {
     icon: Gauge,
-    title: 'Measured, not guessed',
-    text: 'Every request is logged by model, provider and hour: time to first token, failures, cost. Slow or failing models drop down the route automatically.',
+    title: 'Logged per request',
+    text: 'Each request is logged by model, provider and hour, with time to first token, failures and cost. Slow or failing models move down the route on their own.',
   },
   {
     icon: Layers,
-    title: 'Built into real products',
-    text: 'Verxl serves one OpenAI-compatible API across providers with streaming and encrypted chat; the KI AM platform and the optimiser use the same routes.',
+    title: 'Used in my projects',
+    text: 'Verxl serves one OpenAI-compatible API across providers, with streaming and encrypted chat. The KI AM platform and the portfolio optimiser go through the same router.',
   },
 ];
 
@@ -130,7 +158,6 @@ const Chat = () => {
     if (!text || busy) return;
     setError('');
     setInput('');
-    // no system prompt: the model sees only this conversation
     const history: Msg[] = [...messages, { role: 'user', content: text }];
     setMessages([...history, { role: 'assistant', content: '' }]);
     setBusy(true);
@@ -145,7 +172,7 @@ const Chat = () => {
           Authorization: `Bearer ${VERXL_DEMO_KEY}`,
           'X-Title': 'simonhavlik.com',
         },
-        body: JSON.stringify({ model: MODEL, stream: true, reasoning_effort: 'none', max_tokens: 2048, messages: history }),
+        body: JSON.stringify({ model: MODEL, stream: true, reasoning_effort: 'none', max_tokens: 2048, messages: [{ role: 'system', content: PROFILE }, ...history] }),
         signal: controller.signal,
       });
 
@@ -226,7 +253,7 @@ const Chat = () => {
           <div className="flex h-full flex-col items-center justify-center text-center">
             <p className="font-serif text-[26px] leading-tight text-[#3d3929]">How can I help you today?</p>
             <p className="mt-2 max-w-xs text-[12px] text-[#8a8578]">
-              A blank conversation with my own model. No system prompt, nothing about me loaded in.
+              Ask about my work or anything else. It knows my CV and runs on my own GPU.
             </p>
           </div>
         ) : (
@@ -303,7 +330,7 @@ const Chat = () => {
           <a href="https://verxl.com" target="_blank" rel="noopener noreferrer" className="underline decoration-[#d3cec0] underline-offset-2 hover:text-[#3d3929]">
             verxl.com
           </a>
-          {' '}to my own GPU · answers can be wrong
+          {' '}to my own GPU. Answers can be wrong.
         </p>
       </div>
     </div>
@@ -345,9 +372,9 @@ const AI = () => {
             Chat with my self-hosted AI
           </h2>
           <p className="mt-3 text-[14px] leading-relaxed text-gray-600">
-            I have run language models on my own hardware since the first open-weight releases, and I follow
-            each new architecture as it lands. The chat on the right is that work, live: my own model on my
-            own GPU, reached through the routing layer I built for Verxl.
+            I have run language models on my own hardware since the first open-weight releases and follow each
+            new architecture as it comes out. The chat on the right runs my own model on my own GPU, reached
+            through the routing layer I built for Verxl.
           </p>
 
           <div className="mt-5 space-y-3.5">
@@ -364,11 +391,6 @@ const AI = () => {
             ))}
           </div>
 
-          <p className="mt-5 border-l-2 border-[#d97757] pl-3 text-[12px] leading-snug text-gray-500">
-            Next: a precached context. The model will hold my CV and work history in its prompt cache, so it can
-            answer questions about me without re-reading them every turn. For now it starts blank.
-          </p>
-
           <div className="mt-5 flex flex-wrap gap-2">
             <a
               href="https://openrouter.ai/rankings"
@@ -380,7 +402,7 @@ const AI = () => {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://artificialanalysis.ai/leaderboards/models"
+              href="https://artificialanalysis.ai/trends"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-[13px] font-medium text-gray-900 ring-1 ring-gray-300 transition-colors hover:bg-gray-100"
