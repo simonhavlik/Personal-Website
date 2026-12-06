@@ -11,8 +11,8 @@
   # SEO Headers
   X-Robots-Tag: all
   
-  # Performance
-  Cache-Control: public, max-age=3600
+  # Performance: browsers recheck pages on every visit (cheap, ETag), so a deploy shows up at once
+  Cache-Control: public, max-age=0, must-revalidate
   
   # Content Security Policy - allow iframes for PDFs
   Content-Security-Policy: default-src 'self'; frame-src * blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://verxl.com https://formspree.io;
