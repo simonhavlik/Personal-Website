@@ -284,6 +284,19 @@ const Contact = () => {
             )}
           </div>
         </div>
+
+        {/* Booking */}
+        <div className="mt-12">
+          <h3 className="text-xl font-semibold text-gray-900 mb-6">Book a call</h3>
+          <div className="premium-gloss overflow-hidden rounded-2xl bg-white">
+            <iframe
+              src="https://cal.com/havlik?embed=true&theme=light&layout=month_view"
+              title="Book a call with Šimon Havlík"
+              loading="lazy"
+              className="block h-[760px] w-full border-0 md:h-[600px]"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

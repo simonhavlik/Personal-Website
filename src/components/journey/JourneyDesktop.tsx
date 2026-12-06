@@ -4,7 +4,7 @@ import timelineData from '../../data/timeline.json';
 import {
   Apple, Wifi, BatteryFull, Search, SlidersHorizontal, Folder, Compass,
   Mail as MailIcon, FileText, Presentation, Terminal, Trash2, Sparkles, Mic,
-  Gamepad2, Settings as SettingsIcon, Bluetooth, Share2, Volume2, VolumeX, Sun,
+  Gamepad2, CalendarDays, Settings as SettingsIcon, Bluetooth, Share2, Volume2, VolumeX, Sun,
   LayoutGrid, Globe,
 } from 'lucide-react';
 import { MacWindow } from './desktop/MacWindow';
@@ -47,7 +47,7 @@ const FigmaLogo = () => (
 
 type WinId =
   | 'terminal' | 'mail' | 'safari' | 'finder' | 'viewer'
-  | 'skills' | 'siri' | 'settings' | 'trash' | 'minecraft' | 'verxl';
+  | 'skills' | 'siri' | 'settings' | 'trash' | 'minecraft' | 'verxl' | 'calendar';
 
 interface Win extends Rect {
   open: boolean;
@@ -80,6 +80,7 @@ const initialWins = (b: Bounds): Record<WinId, Win> => {
     settings: { ...place(b, 720, 520, b.w * 0.14, b.h * 0.04), open: false, z: 17 },
     trash: { ...place(b, 700, 460, -b.w * 0.14, b.h * 0.05), open: false, z: 18 },
     minecraft: { ...place(b, Math.min(900, b.w - 80), 600, b.w * 0.08, b.h * 0.03), open: false, z: 19 },
+    calendar: { ...place(b, Math.min(1000, b.w - 80), Math.min(660, b.h - 150), -b.w * 0.04, b.h * 0.02), open: false, z: 21 },
     verxl: { ...place(b, Math.min(1000, b.w - 80), Math.min(640, b.h - 160), b.w * 0.06, b.h * 0.02), open: false, z: 20 },
   };
   return Object.fromEntries(
@@ -99,6 +100,7 @@ const APP_NAME: Record<WinId, string> = {
   trash: 'Trash',
   minecraft: 'Minecraft',
   verxl: 'Verxl',
+  calendar: 'Calendar',
 };
 
 const VerxlLogo = ({ className = 'h-6 w-6' }: { className?: string }) => (
@@ -380,6 +382,7 @@ const JourneyDesktop = () => {
     { key: 'skills', label: 'Skills', icon: <Sparkles className="h-6 w-6" />, color: 'bg-gradient-to-b from-violet-400 to-fuchsia-600', onClick: () => toggleWin('skills'), active: wins.skills.open },
     { key: 'siri', label: 'Siri', icon: <Mic className="h-6 w-6" />, color: 'bg-gradient-to-b from-fuchsia-500 via-purple-500 to-sky-500', onClick: () => toggleWin('siri'), active: wins.siri.open },
     { key: 'settings', label: 'Settings', icon: <SettingsIcon className="h-6 w-6" />, color: 'bg-gradient-to-b from-slate-400 to-slate-600', onClick: () => toggleWin('settings'), active: wins.settings.open },
+    { key: 'calendar', label: 'Calendar', icon: <CalendarDays className="h-6 w-6" />, color: 'bg-gradient-to-b from-white to-zinc-200 !text-red-500', onClick: () => toggleWin('calendar'), active: wins.calendar.open },
     { key: 'verxl', label: 'Verxl', icon: <VerxlLogo />, color: 'bg-[#070a0f] ring-1 ring-white/15', onClick: () => toggleWin('verxl'), active: wins.verxl.open },
     { key: 'terminal', label: 'Terminal', icon: <Terminal className="h-6 w-6" />, color: 'bg-gradient-to-b from-zinc-700 to-zinc-900', onClick: () => toggleWin('terminal'), active: wins.terminal.open },
   ];
@@ -393,6 +396,7 @@ const JourneyDesktop = () => {
     { label: 'Figma (CV)', icon: <FigmaLogo />, color: 'bg-white ring-1 ring-black/10', action: () => openWin('viewer', CV_DOC_ID) },
     { label: 'Skills', icon: <Sparkles className="h-7 w-7" />, color: 'bg-gradient-to-b from-violet-400 to-fuchsia-600', action: () => openWin('skills') },
     { label: 'Siri', icon: <Mic className="h-7 w-7" />, color: 'bg-gradient-to-b from-fuchsia-500 via-purple-500 to-sky-500', action: () => openWin('siri') },
+    { label: 'Calendar', icon: <CalendarDays className="h-7 w-7" />, color: 'bg-gradient-to-b from-white to-zinc-200 !text-red-500', action: () => openWin('calendar') },
     { label: 'Verxl', icon: <VerxlLogo className="h-9 w-9" />, color: 'bg-[#070a0f]', action: () => openWin('verxl') },
     { label: 'Minecraft', icon: <Gamepad2 className="h-7 w-7" />, color: 'bg-gradient-to-b from-emerald-400 to-green-700', action: () => openWin('minecraft') },
     { label: 'Settings', icon: <SettingsIcon className="h-7 w-7" />, color: 'bg-gradient-to-b from-slate-400 to-slate-600', action: () => openSettings('appearance') },
@@ -964,6 +968,29 @@ const JourneyDesktop = () => {
               loading="lazy"
               className="h-full w-full border-0 bg-[#070a0f]"
               allow="clipboard-write"
+            />
+          </MacWindow>
+        )}
+
+        {wins.calendar.open && !wins.calendar.minimized && (
+          <MacWindow
+            title="Calendar — Book a call"
+            rect={winRect(wins.calendar)}
+            bounds={bounds}
+            z={wins.calendar.z}
+            dark={desktopDark}
+            solid
+            onFocus={() => focus('calendar')}
+            onChange={(r) => setRect('calendar', r)}
+            onClose={() => closeWin('calendar')}
+            onMinimize={() => minimizeWin('calendar')}
+            onMaximize={() => toggleMaximize('calendar')}
+          >
+            <iframe
+              src={`https://cal.com/havlik?embed=true&layout=month_view&theme=${desktopDark ? 'dark' : 'light'}`}
+              title="Book a call"
+              loading="lazy"
+              className={`h-full w-full border-0 ${desktopDark ? 'bg-[#101010]' : 'bg-white'}`}
             />
           </MacWindow>
         )}
