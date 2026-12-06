@@ -17,6 +17,7 @@ import { useTyping, TOTAL_CHARS } from './desktop/terminal';
 
 const DesktopWallpaper = lazy(() => import('./desktop/DesktopWallpaper'));
 const AboutShmack = lazy(() => import('./desktop/AboutShmack'));
+const VerxlApp = lazy(() => import('./desktop/VerxlApp'));
 import DesktopToast from './desktop/DesktopToast';
 import { docs, projects, WALLPAPERS, CV_DOC_ID, type DesktopDoc } from './desktop/data';
 
@@ -962,13 +963,9 @@ const JourneyDesktop = () => {
             onMinimize={() => minimizeWin('verxl')}
             onMaximize={() => toggleMaximize('verxl')}
           >
-            <iframe
-              src="https://verxl.com/"
-              title="Verxl"
-              loading="lazy"
-              className="h-full w-full border-0 bg-[#070a0f]"
-              allow="clipboard-write"
-            />
+            <Suspense fallback={<div className="h-full w-full bg-[#070a0f]" />}>
+              <VerxlApp />
+            </Suspense>
           </MacWindow>
         )}
 
