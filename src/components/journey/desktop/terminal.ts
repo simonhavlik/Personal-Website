@@ -1,19 +1,112 @@
 import { useEffect, useState } from 'react';
-import timelineData from '../../../data/timeline.json';
 
-interface RawEvent {
-  id: number;
-  type: string;
-  title: string;
-  subtitle: string;
+/** One entry of ~/journey/education.log, written from the CVs. */
+interface LogEntry {
   date: string;
-  location: string;
-  description: string;
-  status: string;
-  skills?: string[];
+  title: string;
+  role: string;
+  place: string;
+  text?: string;
+  highlights?: string[];
+  skills: string[];
 }
 
-const events = (timelineData as { events: RawEvent[] }).events;
+const LOG: LogEntry[] = [
+  {
+    date: '2015 – 2024',
+    title: 'Gymnázium Karla Sladkovského',
+    role: 'General secondary education',
+    place: 'Prague',
+    text: 'Economics and mathematics focus.',
+    highlights: [
+      'Cambridge C1 Advanced (CAE) English certificate, January 2020',
+      'Placement in the national competition for the best high school thesis in economics, which got me into VŠE',
+    ],
+    skills: ['Mathematics', 'Academic Writing', 'English C1'],
+  },
+  {
+    date: '2024 – 2027',
+    title: 'VŠE Prague',
+    role: "Bachelor's in Economics",
+    place: 'Prague',
+    text: 'Quantitative and applied methods, statistics and econometric modeling.',
+    highlights: ['Top 10% academic standing'],
+    skills: ['Statistics', 'Econometrics', 'R', 'Excel', 'Market Analysis'],
+  },
+  {
+    date: 'Oct 2024 – now',
+    title: 'Klub Investorů · KI Asset Management',
+    role: 'Financial Analyst (Equity Research) & Lead Developer',
+    place: 'Prague',
+    highlights: [
+      '20+ equity analyses and investment presentations (DCF, SOTP, comparable companies)',
+      'Pitched Chagee (2025) and Bilibili (2026) at Investor Insight Evening',
+    ],
+    skills: ['Valuation', 'DCF', 'Financial Modeling', 'Excel', 'Python'],
+  },
+  {
+    date: 'Side projects',
+    title: 'Portfolio Optimizer & KI AM Platform',
+    role: 'Built for my own needs, my friends and club members',
+    place: 'optimizer.simonhavlik.com · am.klubinvestoru.com',
+    highlights: [
+      'Markowitz optimisation, Monte Carlo (5,000 paths), VaR/CVaR, Fama-French 5-factor and PCA',
+      'Live student portfolio tracked against the S&P 500, FTSE All-World and EEMS, with accounts and automated pricing',
+    ],
+    skills: ['Python', 'Flask', 'SQL', 'CVXPY', 'Plotly'],
+  },
+  {
+    date: 'Dec 2024 – Oct 2025',
+    title: 'HSK1 → HSK3 (B1)',
+    role: 'Chinese language certifications',
+    place: 'Prague',
+    skills: ['Mandarin Chinese'],
+  },
+  {
+    date: 'Jul – Aug 2025',
+    title: 'Beijing Foreign Studies University',
+    role: 'Intensive Chinese',
+    place: 'Beijing',
+    skills: ['Mandarin Chinese', 'Business Chinese'],
+  },
+  {
+    date: 'Feb – Jun 2026',
+    title: 'XJTLU · University of Liverpool, Chinese campus',
+    role: 'Semester abroad in economics',
+    place: 'Suzhou',
+    skills: ['International Economics', 'China Business'],
+  },
+  {
+    date: 'Jul – Sep 2026',
+    title: 'Donghua University',
+    role: 'Intensive Chinese',
+    place: 'Shanghai',
+    skills: ['Advanced Mandarin', 'China Market Knowledge'],
+  },
+  {
+    date: '2026',
+    title: 'Verxl · verxl.com',
+    role: 'Lead architect of a 3-person startup, built in a VŠE module',
+    place: 'Prague',
+    highlights: [
+      'Open-source AI platform routing one API to several model providers',
+      'Desktop (macOS, Windows, Linux) and Android apps with encrypted chat and a coding agent',
+      'PostgreSQL data model and per-request usage logging by model, provider and hour',
+    ],
+    skills: ['TypeScript', 'React', 'PostgreSQL', 'Cloudflare', 'Electron'],
+  },
+  {
+    date: 'Oct 2026 – now',
+    title: 'CFA Institute Research Challenge',
+    role: 'Valuation Lead, team of 5',
+    place: 'Prague',
+    highlights: [
+      'Valuing Bezvavlasy (Prague Stock Exchange); I lead the valuation, 20% of the score',
+      'Built the DCF and tested it against comparable companies and past acquisitions',
+    ],
+    skills: ['DCF', 'Comparable Companies', 'Precedent Transactions'],
+  },
+];
 
 export interface Seg {
   text: string;
@@ -33,16 +126,17 @@ export const SCRIPT: Seg[] = [
   seg('~ ', 'font-semibold text-sky-400'),
   seg('% ', 'text-zinc-400'),
   seg('cat ~/journey/education.log\n\n', 'text-zinc-100'),
-  ...events.flatMap((event) => [
+  ...LOG.flatMap((entry) => [
     seg('▸ ', 'text-emerald-400'),
-    seg(event.date, 'text-sky-400'),
+    seg(entry.date, 'text-sky-400'),
     seg('   ', ''),
-    seg(`${event.title}\n`, 'font-semibold text-zinc-100'),
-    seg(`  ${event.subtitle}`, 'text-zinc-300'),
+    seg(`${entry.title}\n`, 'font-semibold text-zinc-100'),
+    seg(`  ${entry.role}`, 'text-zinc-300'),
     seg('  ·  ', 'text-zinc-600'),
-    seg(`${event.location}\n`, 'text-emerald-400'),
-    seg(`  ${event.description}\n`, 'text-zinc-400'),
-    seg(`  ${(event.skills ?? []).map((skill) => `#${skill}`).join('  ')}\n`, 'text-cyan-400'),
+    seg(`${entry.place}\n`, 'text-emerald-400'),
+    ...(entry.text ? [seg(`  ${entry.text}\n`, 'text-zinc-400')] : []),
+    ...(entry.highlights ?? []).map((h) => seg(`  ★ ${h}\n`, 'text-amber-300')),
+    seg(`  ${entry.skills.map((skill) => `#${skill.replace(/ /g, '')}`).join('  ')}\n`, 'font-medium text-fuchsia-300'),
     seg('\n', ''),
   ]),
 ];
@@ -66,21 +160,20 @@ export const useTyping = (started: boolean): number => {
 
   useEffect(() => {
     if (!started) return;
-    let timer: number | undefined;
-    let typed = 0;
-    const tick = () => {
-      if (typed >= TOTAL_CHARS) return;
-      const delay = typed < 120 ? 16 : 3;
-      timer = window.setTimeout(() => {
-        typed += 1;
-        setCount(typed);
-        tick();
-      }, delay);
-    };
-    tick();
-    return () => {
-      if (timer) window.clearTimeout(timer);
-    };
+    // time-based, so it runs at the same speed on every device: a slow first line, then ~500 chars/s
+    const SLOW = 120;
+    const SLOW_MS = 12;
+    const FAST_PER_MS = 0.5;
+    const t0 = performance.now();
+    const timer = window.setInterval(() => {
+      const elapsed = performance.now() - t0;
+      const typed = elapsed < SLOW * SLOW_MS
+        ? Math.floor(elapsed / SLOW_MS)
+        : Math.floor(SLOW + (elapsed - SLOW * SLOW_MS) * FAST_PER_MS);
+      setCount(Math.min(TOTAL_CHARS, typed));
+      if (typed >= TOTAL_CHARS) window.clearInterval(timer);
+    }, 16);
+    return () => window.clearInterval(timer);
   }, [started]);
 
   return count;
@@ -205,14 +298,15 @@ export const joinPath = (path: string, name: string): string => {
   return path === '~' ? `~/${name}` : `${path}/${name}`;
 };
 
-export const EDUCATION_LOG = events
-  .map(
-    (event) =>
-      `▸ ${event.date}   ${event.title}\n  ${event.subtitle}  ·  ${event.location}\n  ${event.description}\n  ${(event.skills ?? [])
-        .map((skill) => `#${skill}`)
-        .join('  ')}`
-  )
-  .join('\n\n');
+export const EDUCATION_LOG = LOG.map((entry) =>
+  [
+    `▸ ${entry.date}   ${entry.title}`,
+    `  ${entry.role}  ·  ${entry.place}`,
+    ...(entry.text ? [`  ${entry.text}`] : []),
+    ...(entry.highlights ?? []).map((h) => `  ★ ${h}`),
+    `  ${entry.skills.map((skill) => `#${skill.replace(/ /g, '')}`).join('  ')}`,
+  ].join('\n')
+).join('\n\n');
 
 /* ---------------------------- Outputs ------------------------------ */
 
